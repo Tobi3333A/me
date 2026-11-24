@@ -11,7 +11,7 @@ export const site = {
   ],
   bio: "I build things I think people need.",
   focus:
-    "Right now I'm exploring design, engineering, and AI-assisted workflows. Always chasing clarity over clutter.",
+    "Right now I'm learning more about systems and AI.",
 };
 
 export type Experience = {
@@ -24,7 +24,7 @@ export type Experience = {
 
 export const education = {
   school: "Xavier University of Louisiana",
-  field: "Robotics",
+  field: "Computer Science and Mathematics",
   href: "https://www.xula.edu",
 };
 
@@ -151,11 +151,10 @@ export const projects: Project[] = [
 ];
 
 export const honors = {
-  isSample: true,
   entries: [
-    { title: "Undergraduate Research Poster Award", year: 2026 },
-    { title: "Dean’s List", year: 2025 },
-    { title: "Campus Hackathon Finalist", year: 2025 },
+    { title: "3rd Place, BE Smart Hackathon", year: 2026 },
+    { title: "1st Place in Louisiana, ICPC (International Collegiate Programming Contest)", year: 2026 },
+    // { title: "Dell Success Scholarship Recipient", year: 2026 },
   ],
 };
 

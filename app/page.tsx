@@ -8,7 +8,7 @@ export default function Home() {
       <header className="home-intro">
         <h1 className="page-title">{site.name}</h1>
         <p>
-          I study {education.field.toLowerCase()} at{" "}
+          I study {education.field} at{" "}
           <a className="text-link" href={education.href}>{education.school}</a>.
         </p>
         <p>{site.bio}</p>
@@ -42,9 +42,8 @@ export default function Home() {
       <section className="home-section" aria-labelledby="honors-heading">
         <div className="home-section-heading">
           <h2 id="honors-heading">Honors &amp; awards</h2>
-          {honors.isSample && <p className="section-note" id="honors-note">Sample entries</p>}
         </div>
-        <ul className="honors-list" aria-describedby={honors.isSample ? "honors-note" : undefined}>
+        <ul className="honors-list">
           {honors.entries.map((honor) => (
             <li key={honor.title}>
               <span>{honor.title}</span>
