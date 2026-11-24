@@ -3,8 +3,8 @@ import { SectionHeading } from "@/components/section-heading";
 
 export function Involvements() {
   return (
-    <section className="mx-auto mt-20 w-full max-w-3xl px-6 sm:mt-28 sm:px-8">
-      <SectionHeading title="Involvements" />
+    <section className="content-frame mt-12 sm:mt-16">
+      <SectionHeading title="Community involvement" />
       <ul className="space-y-0">
         {involvements.map((item) => (
           <li

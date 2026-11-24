@@ -10,13 +10,13 @@ export function SectionHeading({
   linkLabel?: string;
 }) {
   return (
-    <div className="mb-8 flex items-baseline justify-between gap-4">
-      <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-[1.65rem]">
+    <div className="mb-3 flex items-baseline justify-between gap-4">
+      <h2 className="section-title">
         {title}
       </h2>
       {href ? (
         <Link href={href} className="link-quiet text-sm">
-          {linkLabel} →
+          {linkLabel}
         </Link>
       ) : null}
     </div>

@@ -40,8 +40,8 @@ export async function Philosophies({
     <section
       className={
         showHeading
-          ? "mx-auto mt-20 w-full max-w-3xl px-6 sm:mt-28 sm:px-8"
-          : "mx-auto w-full max-w-3xl px-6 sm:px-8"
+          ? "content-frame mt-12"
+          : "content-frame"
       }
     >
       {showHeading ? (

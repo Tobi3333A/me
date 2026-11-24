@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import "./globals.css";
 
-const display = Fraunces({
-  variable: "--font-display",
+const portfolioFont = DM_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const body = Outfit({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-portfolio",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s · Emmanuel Adejumo",
   },
   description:
-    "Engineer and builder. Personal site for projects, experience, and writing.",
+    "Emmanuel Adejumo’s portfolio, featuring selected projects, research, honors, and writing.",
 };
 
 export default function RootLayout({
@@ -32,14 +25,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${body.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${portfolioFont.variable} h-full antialiased`}>
       <body className="min-h-full font-sans text-ink">
         <div className="site-shell">
+          <a className="skip-link" href="#main-content">Skip to content</a>
           <Nav />
-          <main>{children}</main>
+          <main id="main-content">{children}</main>
           <Footer />
         </div>
         <Analytics />

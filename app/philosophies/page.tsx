@@ -19,7 +19,7 @@ export default async function PhilosophiesPage() {
             <Philosophies showHeading={false} posts={posts} />
           </div>
         ) : (
-          <p className="mx-auto max-w-3xl px-6 sm:px-8 mt-3">Coming soon...</p>
+          <p className="content-frame mt-3">Coming soon...</p>
         )
       }
     </>

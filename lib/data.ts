@@ -9,7 +9,7 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/emmanuel-adejumo-194473271/" },
     { label: "Email", href: "mailto:emma.adejumo3333@gmail.com" },
   ],
-  bio: "I build things I think people need, not just what they want.",
+  bio: "I build things I think people need.",
   focus:
     "Right now I'm exploring design, engineering, and AI-assisted workflows. Always chasing clarity over clutter.",
 };
@@ -22,6 +22,20 @@ export type Experience = {
   href?: string;
 };
 
+export const education = {
+  school: "Xavier University of Louisiana",
+  field: "Robotics",
+  href: "https://www.xula.edu",
+};
+
+export const currentRole = {
+  company: education.school,
+  role: "Research Assistant",
+  period: "2025 — Present",
+  description: "Researching ways to improve air quality.",
+  href: education.href,
+} satisfies Experience;
+
 export const experiences: Experience[] = [
   {
     company: "Klawric (Formerly Chadashiel)",
@@ -31,14 +45,7 @@ export const experiences: Experience[] = [
       "Building The AI Workspace for Learning.",
     href: "https://klawric.com",
   },
-  {
-    company: "Xavier University of Louisiana",
-    role: "Research Assistant",
-    period: "2025 — Present",
-    description:
-      "Researching ways to make the air cleaner.",
-    href: "https://www.xula.edu",
-  },
+  currentRole,
 ];
 
 export type Involvement = {
@@ -82,26 +89,31 @@ export type Project = {
   href?: string;
 };
 
-export const projects: Project[] = [
+export const currentBuild = {
+  title: "Klawric",
+  description: "An AI workspace for learning.",
+  tags: ["AI SDK", "Next.js", "Supabase"],
+  href: "https://klawric.com",
+} satisfies Project;
+
+export const featuredProjects: Project[] = [
   {
-    title: "Klawric",
-    description:
-      "The AI Workspace for Learning.",
-    tags: ["AI SDK", "Next.js", "Supabase"],
-    href: "https://klawric.com",
-  },
-  {
-    title: 'Edu SDK',
+    title: "Edu SDK",
     description: "TypeScript SDK for AI-powered learning.",
-    tags: ['AI SDK', 'React', 'Zod', 'Vitest'],
-    href: "https://github.com/Klawrodev/edu-sdk"
+    tags: ["AI SDK", "React", "Zod", "Vitest"],
+    href: "https://github.com/Klawrodev/edu-sdk",
   },
   {
-    title: 'Tensorbench',
-    description: 'Benchmarking toolkit for evaluating model performance across hardware and inference backends.',
-    tags: ['Python', 'PyTorch', 'ONNX Runtime'],
-    href: 'https://github.com/Tobi3333A/tensorbench'
+    title: "Tensorbench",
+    description: "Toolkit for benchmarking AI models across hardware and inference backends.",
+    tags: ["Python", "PyTorch", "ONNX Runtime"],
+    href: "https://github.com/Tobi3333A/tensorbench",
   },
+];
+
+export const projects: Project[] = [
+  currentBuild,
+  ...featuredProjects,
   {
     title: 'Trackpilot',
     description: 'Computer visions system for tracking and autonomous target following.',
@@ -137,6 +149,15 @@ export const projects: Project[] = [
     href: "https://github.com/Tobi3333A/emmanuel",
   }
 ];
+
+export const honors = {
+  isSample: true,
+  entries: [
+    { title: "Undergraduate Research Poster Award", year: 2026 },
+    { title: "Dean’s List", year: 2025 },
+    { title: "Campus Hackathon Finalist", year: 2025 },
+  ],
+};
 
 export type Philosophy = {
   id: string;

@@ -8,13 +8,13 @@ This is my personal site — projects, experience, writing, and whatever I’m w
 - React 19
 - TypeScript
 - Tailwind CSS v4
-- [Fraunces](https://fonts.google.com/specimen/Fraunces) + [Outfit](https://fonts.google.com/specimen/Outfit)
 - [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) for the Substack RSS feed
 - Deployed on [Vercel](https://vercel.com)
 
 ## Features
 
-- **Home** — Hero, experience timeline, involvements, featured projects, and recent writing
+- **Home** — Education, current role and build, selected projects, and honors
+- **About** — Experience and community involvement at `/about`
 - **Projects** — Full project list at `/projects`
 - **Philosophies** — Writing list at `/philosophies`, posts at `/philosophies/[id]`, sourced from my Substack feed
 - **Content-driven** — Bio, experience, involvements, projects, and socials live in one data file
@@ -50,7 +50,7 @@ No environment variables are required.
 
 ## Editing content
 
-Update [`lib/data.ts`](lib/data.ts) to change bio, experience, involvements, projects, and social links. The UI reads from that file.
+Update [`lib/data.ts`](lib/data.ts) to change education, experience, projects, honors, and social links. Replace `honors.entries` with actual awards and set `honors.isSample` to `false` when they’re ready to display.
 
 Writing is fetched from [https://emmanuel0112.substack.com/feed](https://emmanuel3412.substack.com/feed) in [`lib/getPosts.ts`](lib/getPosts.ts) and revalidated hourly.
 

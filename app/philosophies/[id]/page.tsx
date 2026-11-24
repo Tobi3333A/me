@@ -19,19 +19,19 @@ export default async function PhilosophyPage({ params }: { params: Promise<{ id:
   if (!post) notFound();
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-6 pt-14 sm:px-8 sm:pt-16">
-      <Link href="/philosophies" className="link-quiet reveal mb-6 inline-block text-sm">
-        ← Philosophies
+    <article className="content-frame pt-10">
+      <Link href="/philosophies" className="link-quiet mb-5 inline-block text-sm">
+        Back to writing
       </Link>
-      <h1 className="reveal font-display text-[clamp(2.4rem,7vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink">
+      <h1 className="page-title">
         {post.title}
       </h1>
       {post.description ? (
-        <p className="reveal reveal-delay-1 mt-4 max-w-lg text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">
+        <p className="mt-3 text-base leading-7 text-ink-muted">
           {post.description}
         </p>
       ) : null}
-      <time className="reveal reveal-delay-2 mt-3 block text-sm font-medium tracking-wide text-ink-faint">
+      <time className="mt-3 block text-sm font-medium text-ink-faint">
         {post.date}
       </time>
       <div

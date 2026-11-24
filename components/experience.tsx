@@ -23,7 +23,7 @@ function ExperienceItem({ item }: { item: Experience }) {
 
   if (item.href) {
     return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer" className="timeline-item group block py-5">
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className="group block py-4">
         <div className="transition-colors group-hover:[&_h3]:text-accent-bright">
           {inner}
         </div>
@@ -31,12 +31,12 @@ function ExperienceItem({ item }: { item: Experience }) {
     );
   }
 
-  return <div className="timeline-item py-5">{inner}</div>;
+  return <div className="py-4">{inner}</div>;
 }
 
 export function Experience() {
   return (
-    <section className="mx-auto mt-20 w-full max-w-3xl px-6 sm:mt-28 sm:px-8">
+    <section className="content-frame mt-12 sm:mt-16">
       <SectionHeading title="Experience" />
       <div className="timeline-rail">
         {experiences.map((item) => (

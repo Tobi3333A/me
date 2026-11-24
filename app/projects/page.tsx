@@ -11,11 +11,12 @@ export default function ProjectsPage() {
     <>
       <PageHeader
         title="Projects"
-        description="Selected work — products, experiments, and things I wanted to exist."
+        description="Products, tools, and experiments I’ve built."
       />
-      <div className="mt-10 sm:mt-12">
-        <Projects showHeading={false} />
-      </div>
+      <section className="content-frame mt-10" aria-labelledby="archive-title">
+        <h2 className="sr-only" id="archive-title">Project archive</h2>
+        <Projects />
+      </section>
     </>
   );
 }
