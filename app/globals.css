@@ -19,14 +19,13 @@
   --color-ink-muted: var(--ink-muted);
   --color-ink-faint: var(--ink-faint);
   --color-line: var(--line);
-  --color-accent: var(--accent);
   --color-accent-bright: var(--accent-bright);
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-portfolio), system-ui, sans-serif;
+  font-family: var(--font-portfolio), Georgia, "Times New Roman", serif;
 }
 
 ::selection {
@@ -86,8 +85,7 @@ body {
 }
 
 .text-link:hover,
-.link-quiet:hover,
-.link-quiet[aria-current] {
+.link-quiet:hover {
   color: var(--accent-bright);
   text-decoration-color: currentColor;
 }
@@ -140,7 +138,6 @@ body {
 .home-intro h1 {
   margin-bottom: 0.85rem;
   font-size: clamp(1.95rem, 6.3vw, 2.9rem);
-  font-weight: 650;
   line-height: 1.08;
 }
 
@@ -212,16 +209,15 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1rem;
+}
+
+.home-section-heading,
+.home-section > h2 {
   margin-bottom: 0.55rem;
 }
 
-.section-link,
-.section-note {
+.section-link {
   font-size: 0.875rem;
-}
-
-.section-note {
-  color: var(--ink-faint);
 }
 
 .project-list,

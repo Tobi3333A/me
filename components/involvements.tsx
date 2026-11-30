@@ -3,13 +3,13 @@ import { SectionHeading } from "@/components/section-heading";
 
 export function Involvements() {
   return (
-    <section className="content-frame mt-12 sm:mt-16">
+    <section className="content-frame mt-12">
       <SectionHeading title="Community involvement" />
-      <ul className="space-y-0">
+      <ul>
         {involvements.map((item) => (
           <li
             key={item.org}
-            className="flex flex-col gap-1 border-b border-line py-4 first:border-t sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            className="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
           >
             <div>
               <a href={item.href} target="_blank" rel='noopener noreferrer'>

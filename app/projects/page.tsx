@@ -11,7 +11,7 @@ export default function ProjectsPage() {
     <>
       <PageHeader
         title="Projects"
-        description="Products, tools, and experiments I’ve built."
+        description="Things I’ve built."
       />
       <section className="content-frame mt-10" aria-labelledby="archive-title">
         <h2 className="sr-only" id="archive-title">Project archive</h2>

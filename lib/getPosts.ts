@@ -1,5 +1,20 @@
 import { XMLParser } from "fast-xml-parser";
-import { Philosophies } from "./data";
+
+export type Philosophy = {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  content: string;
+};
+
+type FeedItem = {
+  guid: string;
+  title: string;
+  description: string;
+  pubDate: string;
+  "content:encoded"?: string;
+};
 
 function formatDate(pubDate: string) {
   const date = new Date(pubDate);
@@ -65,7 +80,7 @@ function cleanPostHtml(html: string) {
   return stripPoetryEditorLabels(withoutWidgets);
 }
 
-export async function getPosts() {
+export async function getPosts(): Promise<Philosophy[] | undefined> {
   const res = await fetch("https://emmanuel0112.substack.com/feed", {
     next: {
       revalidate: 3600,
@@ -76,22 +91,18 @@ export async function getPosts() {
     isArray: (name) => name === "item"
   });
   const data = parser.parse(xml);
-  let posts = data.rss?.channel?.item as
-    | {
-        guid: string;
-        title: string;
-        description: string;
-        pubDate: string;
-        link: string;
-        "content:encoded": string;
-      }[]
-    | undefined;
-  const processedPosts: Philosophies = posts?.map((p) => ({
-    id: new URL(p.guid).pathname.split("/").filter(Boolean).pop()!,
-    title: p.title,
-    description: p.description,
-    date: formatDate(p.pubDate),
-    content: cleanPostHtml(p["content:encoded"] ?? ""),
+  const posts = data.rss?.channel?.item as FeedItem[] | undefined;
+
+  return posts?.map((post) => ({
+    id: new URL(post.guid).pathname.split("/").filter(Boolean).pop()!,
+    title: post.title,
+    description: post.description,
+    date: formatDate(post.pubDate),
+    content: cleanPostHtml(post["content:encoded"] ?? ""),
   }));
-  return processedPosts as Philosophies;
+}
+
+export async function getPost(id: string) {
+  const posts = await getPosts();
+  return posts?.find((post) => post.id === id);
 }

@@ -50,9 +50,9 @@ No environment variables are required.
 
 ## Editing content
 
-Update [`lib/data.ts`](lib/data.ts) to change education, experience, projects, honors, and social links. Replace `honors.entries` with actual awards and set `honors.isSample` to `false` when they’re ready to display.
+Update [`lib/data.ts`](lib/data.ts) to change education, experience, projects, honors, and social links.
 
-Writing is fetched from [https://emmanuel0112.substack.com/feed](https://emmanuel3412.substack.com/feed) in [`lib/getPosts.ts`](lib/getPosts.ts) and revalidated hourly.
+The Writing page fetches and revalidates the [Substack feed](https://emmanuel0112.substack.com/feed) hourly through [`lib/getPosts.ts`](lib/getPosts.ts).
 
 ## License
 

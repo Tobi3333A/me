@@ -6,7 +6,7 @@ function ExperienceItem({ item }: { item: Experience }) {
     <>
       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
         <div>
-          <h3 className="text-base font-semibold tracking-tight text-ink">
+          <h3 className="text-base font-semibold tracking-tight text-ink group-hover:text-accent-bright">
             {item.company}
           </h3>
           <p className="mt-0.5 text-sm text-accent-bright">{item.role}</p>
@@ -24,9 +24,7 @@ function ExperienceItem({ item }: { item: Experience }) {
   if (item.href) {
     return (
       <a href={item.href} target="_blank" rel="noopener noreferrer" className="group block py-4">
-        <div className="transition-colors group-hover:[&_h3]:text-accent-bright">
-          {inner}
-        </div>
+        {inner}
       </a>
     );
   }
@@ -36,7 +34,7 @@ function ExperienceItem({ item }: { item: Experience }) {
 
 export function Experience() {
   return (
-    <section className="content-frame mt-12 sm:mt-16">
+    <section className="content-frame mt-8">
       <SectionHeading title="Experience" />
       <div className="timeline-rail">
         {experiences.map((item) => (

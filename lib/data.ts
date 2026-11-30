@@ -1,15 +1,12 @@
 export const site = {
   name: "Emmanuel Adejumo",
-  role: "Engineer & Builder",
-  location: "Building from wherever the wifi is good",
-  email: "amma.adejumo3333@gmail.com",
   socials: [
     { label: "X", href: "https://x.com/emmanuel3ykd" },
     { label: "GitHub", href: "https://github.com/Tobi3333A" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/emmanuel-adejumo-194473271/" },
     { label: "Email", href: "mailto:emma.adejumo3333@gmail.com" },
   ],
-  bio: "I build things I think people need.",
+  bio: "I want to build things people need.",
   focus:
     "Right now I'm learning more about systems and AI.",
 };
@@ -32,7 +29,7 @@ export const currentRole = {
   company: education.school,
   role: "Research Assistant",
   period: "2025 — Present",
-  description: "Researching ways to improve air quality.",
+  description: "Working on person tracking for drones.",
   href: education.href,
 } satisfies Experience;
 
@@ -48,7 +45,7 @@ export const experiences: Experience[] = [
   currentRole,
 ];
 
-export type Involvement = {
+type Involvement = {
   org: string;
   role: string;
   period: string;
@@ -91,7 +88,7 @@ export type Project = {
 
 export const currentBuild = {
   title: "Klawric",
-  description: "An AI workspace for learning.",
+  description: "The AI workspace for learning.",
   tags: ["AI SDK", "Next.js", "Supabase"],
   href: "https://klawric.com",
 } satisfies Project;
@@ -150,20 +147,7 @@ export const projects: Project[] = [
   }
 ];
 
-export const honors = {
-  entries: [
-    { title: "3rd Place, BE Smart Hackathon", year: 2026 },
-    { title: "1st Place in Louisiana, ICPC (International Collegiate Programming Contest)", year: 2026 },
-    // { title: "Dell Success Scholarship Recipient", year: 2026 },
-  ],
-};
-
-export type Philosophy = {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  content: string
-};
-
-export type Philosophies = Philosophy[] | undefined;
+export const honors = [
+  { title: "3rd Place, BE Smart Hackathon", year: 2026 },
+  { title: "1st Place in Louisiana, ICPC (International Collegiate Programming Contest)", year: 2026 },
+];

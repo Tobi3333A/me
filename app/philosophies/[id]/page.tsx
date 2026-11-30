@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPosts } from "@/lib/getPosts";
+import { getPost } from "@/lib/getPosts";
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+type PhilosophyPageProps = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: PhilosophyPageProps): Promise<Metadata> {
   const { id } = await params;
-  const posts = await getPosts();
-  const post = posts?.find((p) => p.id === id);
-  if (!post) return { title: "Philosophy" };
-  return { title: post.title };
+  const post = await getPost(id);
+  return { title: post?.title ?? "Philosophy" };
 }
 
-export default async function PhilosophyPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function PhilosophyPage({ params }: PhilosophyPageProps) {
   const { id } = await params;
-  const posts = await getPosts();
-  const post = posts?.find((p) => p.id === id);
+  const post = await getPost(id);
 
   if (!post) notFound();
 

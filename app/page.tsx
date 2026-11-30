@@ -16,9 +16,9 @@ export default function Home() {
 
       <dl className="current-work" aria-label="Current work">
         <div>
-          <dt>Research</dt>
+          <dt>Current role</dt>
           <dd>
-            <Link className="text-link" href="/about">{currentRole.role}</Link>
+            <strong className="text-[1.0625rem] font-[650]">{currentRole.role}</strong>
             <p>{currentRole.description}</p>
           </dd>
         </div>
@@ -33,18 +33,16 @@ export default function Home() {
 
       <section className="home-section" aria-labelledby="projects-heading">
         <div className="home-section-heading">
-          <h2 id="projects-heading">Selected projects</h2>
+          <h2 id="projects-heading">Projects</h2>
           <Link className="text-link section-link" href="/projects">All projects</Link>
         </div>
         <Projects items={featuredProjects} showTechnologies={false} />
       </section>
 
       <section className="home-section" aria-labelledby="honors-heading">
-        <div className="home-section-heading">
-          <h2 id="honors-heading">Honors &amp; awards</h2>
-        </div>
+        <h2 id="honors-heading">Honors &amp; awards</h2>
         <ul className="honors-list">
-          {honors.entries.map((honor) => (
+          {honors.map((honor) => (
             <li key={honor.title}>
               <span>{honor.title}</span>
               <time dateTime={String(honor.year)}>{honor.year}</time>
